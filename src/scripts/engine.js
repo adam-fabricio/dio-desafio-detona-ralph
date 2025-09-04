@@ -46,14 +46,20 @@ function randomSquare(){
 function addListenerHitbox() {
   state.view.squares.forEach((square) => {
     square.addEventListener("mousedown", () => {
-      console.log(square.id, state.values.hitPosition);
       if (square.id === state.values.hitPosition) {
         state.values.result++;
         state.view.score.textContent = state.values.result;
         state.values.hitPosition = null;
+        playSond("hit");
       }
     })
   });
+}
+
+function playSond(nomeAudio) {
+  let audio = new Audio(`./src/audios/${nomeAudio}.m4a`);
+  audio.volume = 0.05;
+  audio.play();
 }
 
 function initialize() {
